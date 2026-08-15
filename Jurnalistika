@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Azərbaycan Dillər Universitetinin Beynəlxalq Jurnalistika şöbəsi">
+  <title>Beynəlxalq Jurnalistika | ADU</title>
+  <style>
+    :root{
+      --black:#292929;
+      --dark:#353535;
+      --gray:#707070;
+      --light:#f4f4f2;
+      --white:#fff;
+      --line:#dededb;
+      --max:1200px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--black);
+      background:var(--white);
+      line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(var(--max),92%);margin:auto}
+
+    /* Header */
+    header{
+      position:sticky;top:0;z-index:1000;
+      background:rgba(255,255,255,.96);
+      border-bottom:1px solid var(--line);
+      backdrop-filter:blur(10px);
+    }
+    .nav{
+      min-height:82px;
+      display:flex;align-items:center;justify-content:space-between;gap:30px;
+    }
+    .brand{display:flex;align-items:center;gap:15px}
+    .brand img{
+      width:58px;height:58px;object-fit:cover;
+      border-radius:2px;
+    }
+    .brand-text{line-height:1.15}
+    .brand-text strong{display:block;font-size:17px;letter-spacing:.5px}
+    .brand-text span{font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:1.2px}
+    nav ul{list-style:none;display:flex;gap:32px}
+    nav a{
+      font-size:14px;font-weight:700;
+      position:relative;padding:30px 0;
+    }
+    nav a::after{
+      content:"";position:absolute;left:0;bottom:22px;width:0;height:2px;
+      background:var(--black);transition:.25s;
+    }
+    nav a:hover::after{width:100%}
+    .menu-btn{display:none;background:none;border:0;font-size:27px;cursor:pointer}
+
+    /* Hero */
+    .hero{
+      min-height:calc(100vh - 82px);
+      display:grid;grid-template-columns:1.02fr .98fr;
+      background:var(--light);
+    }
+    .hero-copy{
+      display:flex;flex-direction:column;justify-content:center;
+      padding:80px max(4vw,30px);
+    }
+    .eyebrow{
+      font-size:12px;text-transform:uppercase;letter-spacing:3px;
+      color:var(--gray);font-weight:700;margin-bottom:20px;
+    }
+    h1{
+      font-size:clamp(48px,7vw,92px);
+      line-height:.92;letter-spacing:-4px;
+      max-width:700px;margin-bottom:30px;
+    }
+    .hero-copy p{max-width:570px;font-size:19px;color:#555}
+    .hero-buttons{display:flex;gap:14px;margin-top:35px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      min-height:50px;padding:0 25px;border:1px solid var(--black);
+      font-weight:700;font-size:14px;transition:.25s;
+    }
+    .btn.dark{background:var(--black);color:var(--white)}
+    .btn:hover{transform:translateY(-2px)}
+    .hero-visual{
+      position:relative;overflow:hidden;
+      background:var(--black);
+      display:flex;align-items:center;justify-content:center;
+      min-height:520px;
+    }
+    .hero-visual::before{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(135deg,transparent 48%,rgba(255,255,255,.05) 48%);
+    }
+    .hero-visual img{
+      width:min(85%,620px);height:auto;
+      filter:grayscale(1) contrast(1.08);
+      mix-blend-mode:screen;
+      opacity:.92;
+    }
+    .hero-label{
+      position:absolute;right:30px;bottom:25px;
+      color:#fff;font-size:11px;letter-spacing:2px;text-transform:uppercase;
+    }
+
+    /* Sections */
+    section{padding:95px 0}
+    .section-head{
+      display:flex;justify-content:space-between;align-items:end;
+      gap:30px;margin-bottom:42px;border-bottom:1px solid var(--line);padding-bottom:18px;
+    }
+    .section-head h2{font-size:42px;letter-spacing:-1.5px}
+    .section-head p{max-width:510px;color:var(--gray)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+    .about-big{font-size:29px;line-height:1.25;font-weight:700}
+    .about-text{color:#555;font-size:17px}
+    .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:45px}
+    .fact{background:var(--white);padding:25px}
+    .fact strong{font-size:34px;display:block}
+    .fact span{font-size:13px;color:var(--gray)}
+
+    /* Cards */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{
+      border:1px solid var(--line);background:#fff;
+      min-height:260px;padding:28px;display:flex;flex-direction:column;
+      justify-content:space-between;transition:.25s;
+    }
+    .card:hover{transform:translateY(-5px);box-shadow:0 15px 35px rgba(0,0,0,.08)}
+    .tag{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--gray);font-weight:700}
+    .card h3{font-size:24px;line-height:1.15;margin:18px 0}
+    .card p{color:#666;font-size:14px}
+    .card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:25px}
+    .read{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+
+    /* News */
+    .news{background:var(--black);color:white}
+    .news .section-head{border-color:#505050}
+    .news .section-head p{color:#aaa}
+    .news-list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .news-item{border-top:1px solid #555;padding:25px 0}
+    .news-date{font-size:11px;color:#aaa;letter-spacing:1px}
+    .news-item h3{font-size:23px;line-height:1.2;margin:14px 0}
+    .news-item p{color:#aaa;font-size:14px}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+    .contact-title{font-size:55px;line-height:.95;letter-spacing:-3px}
+    .contact-info{display:grid;gap:22px}
+    .contact-row{border-bottom:1px solid var(--line);padding-bottom:18px}
+    .contact-row small{
+      display:block;text-transform:uppercase;letter-spacing:2px;
+      color:var(--gray);font-size:10px;margin-bottom:6px
+    }
+    .contact-row strong{font-size:17px}
+
+    footer{background:var(--light);border-top:1px solid var(--line);padding:35px 0}
+    .footer-inner{display:flex;justify-content:space-between;gap:30px;align-items:center}
+    .footer-inner p{font-size:12px;color:var(--gray)}
+    .footer-logo{font-weight:800;letter-spacing:1px}
+
+    @media(max-width:850px){
+      .nav{min-height:70px}
+      nav{display:none;position:absolute;left:0;right:0;top:70px;background:#fff;border-bottom:1px solid var(--line)}
+      nav.open{display:block}
+      nav ul{flex-direction:column;gap:0;padding:10px 4%}
+      nav a{display:block;padding:14px 0}
+      nav a::after{bottom:8px}
+      .menu-btn{display:block}
+      .hero{grid-template-columns:1fr}
+      .hero-visual{min-height:360px;order:-1}
+      .hero-copy{padding:65px 0}
+      h1{letter-spacing:-3px}
+      .about-grid,.contact-grid{grid-template-columns:1fr;gap:35px}
+      .cards,.news-list{grid-template-columns:1fr}
+      .facts{grid-template-columns:1fr}
+      section{padding:70px 0}
+      .section-head{display:block}
+      .section-head p{margin-top:12px}
+      .footer-inner{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#ana-sehife">
+      <img src="logo.jpg" alt="Beynəlxalq Jurnalistika şöbəsinin loqosu">
+      <div class="brand-text">
+        <strong>Beynəlxalq Jurnalistika</strong>
+        <span>Azərbaycan Dillər Universiteti</span>
+      </div>
+    </a>
+
+    <button class="menu-btn" aria-label="Menyunu aç">☰</button>
+
+    <nav>
+      <ul>
+        <li><a href="#haqqimizda">Haqqımızda</a></li>
+        <li><a href="#telebe-yazilari">Tələbə yazıları</a></li>
+        <li><a href="#xeberler">Xəbərlər</a></li>
+        <li><a href="#elaqe">Əlaqə</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="ana-sehife">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Azərbaycan Dillər Universiteti</div>
+      <h1>Beynəlxalq<br>Jurnalistika</h1>
+      <p>
+        Jurnalistikanı öyrənir, araşdırır və yeni media mühitində
+        peşəkar hekayələr yaradırıq.
+      </p>
+      <div class="hero-buttons">
+        <a class="btn dark" href="#telebe-yazilari">Tələbə yazıları</a>
+        <a class="btn" href="#haqqimizda">Şöbə haqqında</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <img src="logo.jpg" alt="Beynəlxalq Jurnalistika loqosu">
+      <div class="hero-label">Journalism • Media • Communication</div>
+    </div>
+  </section>
+
+  <section id="haqqimizda">
+    <div class="container">
+      <div class="section-head">
+        <h2>Haqqımızda</h2>
+        <p>Beynəlxalq Jurnalistika şöbəsinin fəaliyyəti, akademik mühit və tələbə yaradıcılığı.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-big">
+          Müasir jurnalistika üçün nəzəri bilik, praktiki bacarıq və beynəlxalq dünyagörüş.
+        </div>
+        <div class="about-text">
+          Azərbaycan Dillər Universitetinin Beynəlxalq Jurnalistika şöbəsi
+          tələbələrə müasir media, beynəlxalq jurnalistika və kommunikasiya
+          sahələrində bilik və bacarıqlar qazandırmağı hədəfləyir.
+          <br><br>
+          Şöbənin fəaliyyəti tədrislə yanaşı tələbə layihələri, yaradıcılıq,
+          media praktikası və beynəlxalq əməkdaşlıqları da əhatə edir.
+        </div>
+      </div>
+
+      <div class="facts">
+        <div class="fact"><strong>01</strong><span>Jurnalistika</span></div>
+        <div class="fact"><strong>02</strong><span>Media və kommunikasiya</span></div>
+        <div class="fact"><strong>03</strong><span>Beynəlxalq perspektiv</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="telebe-yazilari">
+    <div class="container">
+      <div class="section-head">
+        <h2>Tələbə yazıları</h2>
+        <p>Tələbələrimizin hazırladığı məqalə, reportaj, müsahibə və analitik yazılardan seçmələr.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div>
+            <span class="tag">Məqalə</span>
+            <h3>Jurnalistika və rəqəmsal media</h3>
+            <p>Müasir media mühitində jurnalistin dəyişən rolu haqqında tələbə araşdırması.</p>
+          </div>
+          <div class="card-bottom"><span class="read">Oxu →</span><span class="tag">2026</span></div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">Reportaj</span>
+            <h3>Şəhərin hekayəsini danışmaq</h3>
+            <p>Şəhər həyatı, insanlar və gündəlik hadisələr haqqında reportaj nümunəsi.</p>
+          </div>
+          <div class="card-bottom"><span class="read">Oxu →</span><span class="tag">2026</span></div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">Müsahibə</span>
+            <h3>Media peşəkarı ilə söhbət</h3>
+            <p>Jurnalistika sahəsində çalışan mütəxəssislərlə tələbə müsahibələri.</p>
+          </div>
+          <div class="card-bottom"><span class="read">Oxu →</span><span class="tag">2026</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="xeberler" class="news">
+    <div class="container">
+      <div class="section-head">
+        <h2>Xəbərlər</h2>
+        <p>Şöbədə baş verən yeniliklər, tədbirlər, layihələr və tələbə nailiyyətləri.</p>
+      </div>
+
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date">15 AVQUST 2026</div>
+          <h3>Beynəlxalq Jurnalistika şöbəsinin yeni veb-saytı fəaliyyətə başlayır</h3>
+          <p>Şöbənin fəaliyyəti və tələbə yaradıcılığı üçün yeni rəqəmsal platforma.</p>
+        </article>
+
+        <article class="news-item">
+          <div class="news-date">10 AVQUST 2026</div>
+          <h3>Tələbə jurnalistlərin yeni layihəsi</h3>
+          <p>Tələbələrin hazırladığı yeni media layihəsi haqqında.</p>
+        </article>
+
+        <article class="news-item">
+          <div class="news-date">05 AVQUST 2026</div>
+          <h3>Beynəlxalq əməkdaşlıq və yeni imkanlar</h3>
+          <p>Şöbənin beynəlxalq əlaqələri və tələbələr üçün yeni imkanlar.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="elaqe">
+    <div class="container">
+      <div class="section-head">
+        <h2>Əlaqə</h2>
+        <p>Beynəlxalq Jurnalistika şöbəsi ilə əlaqə saxlayın.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-title">
+          Sözünüz<br>varsa,<br>yazın.
+        </div>
+        <div class="contact-info">
+          <div class="contact-row">
+            <small>Qurum</small>
+            <strong>Azərbaycan Dillər Universiteti</strong>
+          </div>
+          <div class="contact-row">
+            <small>Şöbə</small>
+            <strong>Beynəlxalq Jurnalistika şöbəsi</strong>
+          </div>
+          <div class="contact-row">
+            <small>Ünvan</small>
+            <strong>Bakı, Azərbaycan</strong>
+          </div>
+          <div class="contact-row">
+            <small>E-mail</small>
+            <strong>buraya e-mail əlavə ediləcək</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo">ADU · BEYNƏLXALQ JURNALİSTİKA</div>
+    <p>© 2026 Azərbaycan Dillər Universiteti. Bütün hüquqlar qorunur.</p>
+  </div>
+</footer>
+
+<script>
+  const button = document.querySelector('.menu-btn');
+  const nav = document.querySelector('nav');
+  button.addEventListener('click', () => nav.classList.toggle('open'));
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', () => nav.classList.remove('open'));
+
+  });
+</script>
+
+</body>
+</html>
